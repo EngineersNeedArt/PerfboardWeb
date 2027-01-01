@@ -53,3 +53,19 @@ async function show() {
 
 addEventListener('hashchange', show);
 show();
+
+// Keeps a copy for use without a connection, see sw.js. Browsers only allow this over https, or on this computer.
+async function keepOfflineCopy() {
+	const { serviceWorker } = navigator;
+	// A newer version takes over all open pages at once, as files of two versions may not go together. Values are saved.
+	if (serviceWorker.controller)
+		serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+
+	// One that was downloaded earlier is used now, while nothing has been typed yet. One found just now waits its turn.
+	const earlier = await serviceWorker.getRegistration();
+	earlier?.waiting?.postMessage('use now');
+	await serviceWorker.register('sw.js');
+}
+
+if (navigator.serviceWorker)
+	keepOfflineCopy().catch((error) => console.warn('No offline copy:', error));

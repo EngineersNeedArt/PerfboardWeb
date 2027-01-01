@@ -50,4 +50,8 @@ for name in CapacitorView/Art/CapacitorColor ResistorView/Art/GoldBand ResistorV
 		ResistorView/Art/GoldSwatch ResistorView/Art/SilverSwatch; do
 	cp "$name.png" "$out/"
 done
-magick Perfboard/Images.xcassets/AppIcon.appiconset/Icon-1024.png -resize 180x180 -define png:exclude-chunks=date,time "$out/icon.png"
+icon=Perfboard/Images.xcassets/AppIcon.appiconset/Icon-1024.png
+magick "$icon" -resize 180x180 -define png:exclude-chunks=date,time "$out/icon.png"
+for size in 192 512; do
+	magick "$icon" -resize ${size}x$size -define png:exclude-chunks=date,time "$out/icon-$size.png"
+done
