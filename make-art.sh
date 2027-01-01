@@ -1,9 +1,11 @@
 #!/bin/sh
 # Copies the artwork the web version uses out of the iOS project. Needs ImageMagick.
-# Only for when the artwork changes, the results are checked in.
+# Only for when the artwork changes, the results are checked in. Expects the iOS project in ../Perfboard, or else:
+#     ./make-art.sh /path/to/Perfboard
 set -e
-cd "$(dirname "$0")/.."
-out=web/art
+here="$(cd "$(dirname "$0")" && pwd)"
+out="$here/art"
+cd "${1:-$here/../Perfboard}"
 
 # The paper is stretched like PBPaperView does: 200 points at the top, one row of the grid that repeats, and the rest at
 # the bottom. Everything is at 2x.

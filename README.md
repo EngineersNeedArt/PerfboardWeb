@@ -1,6 +1,6 @@
 # Perfboard for the web
 
-The home screen and all thirteen tools. Nothing is deployed.
+The home screen and all thirteen tools of the iOS app Perfboard. Nothing is deployed.
 
 ## Running it
 
@@ -32,7 +32,7 @@ Plain HTML, CSS and JavaScript modules, without a framework, build step or depen
 | `sw.js`, `manifest.webmanifest` | The offline copy, and what it takes to be installed like an app, see below |
 | `css/style.css` | 1rem is 10 iOS points, so xib frames carry over directly |
 | `fonts/` | Caveat Brush and its license, see below |
-| `make-art.sh` | Copies artwork from the iOS project. The results are in `art/`. |
+| `make-art.sh` | Copies artwork from the iOS project, which it expects in `../Perfboard`. The results are in `art/`. |
 
 ## Compared with the iOS app
 
@@ -63,6 +63,10 @@ After one visit the whole site, about 1.4 MB, is kept in the browser and works w
 **After any change to the site, run `node make-offline.js`** before publishing. Otherwise visitors keep the old copy. `node --test` fails if this was forgotten. A new version is downloaded in the background during a visit, and used from the next one.
 
 This needs https, which any host provides, and also works on the computer itself. `http://localhost:8123/` always shows the latest files and uses the copy only when the server is off. `http://127.0.0.1:8123/` behaves like the published site. It does not work on a phone using the Mac's address.
+
+## Publishing
+
+Only these go on the server: `index.html`, `manifest.webmanifest`, `sw.js`, and the folders `art`, `css`, `fonts` and `js`. Everything else is for development. All paths are relative, so a subfolder is fine. Do not have the server cache `sw.js` for long, it is how browsers find out about a new version.
 
 ## Font
 
