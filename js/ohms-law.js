@@ -3,6 +3,7 @@
 import { OhmsLaw, QUANTITIES, rulePosition, ruleValue } from './ohms-law-model.js';
 import { SlideRule } from './slide-rule.js';
 import { localStore } from './store.js';
+import { shrinkToFit, TextField } from './widgets.js';
 
 const termRow = (index) => `
 	<div class="term term-${index}">
@@ -55,8 +56,11 @@ export function mount(container) {
 			index,
 			row,
 			input: row.querySelector('input'),
+			field: new TextField(row.querySelector('input'), (text) => {
+				law.setTermText(law.terms[index], text);
+				showValues();
+			}),
 			rule: new SlideRule(row.querySelector('.rule'), (position) => slide(index, position)),
-			shownText: '',
 		};
 	});
 
@@ -82,14 +86,14 @@ export function mount(container) {
 	/** slidingIndex is the term whose rule the user is moving, which is then left where it is. */
 	function showValues(slidingIndex = null) {
 		output.textContent = law.resultText;
-		fitOutput();
+		shrinkToFit(output);
 		find('.power').textContent = law.powerText;
 		resultRule.show(rulePosition(law.result, law.values[law.result]));
 
 		for (const term of terms) {
 			const quantity = law.terms[term.index];
 			const text = law.termText(quantity);
-			term.input.value = term.shownText = text;
+			term.field.show(text);
 			if (term.index === slidingIndex)
 				term.rule.describe(`${text} ${QUANTITIES[quantity].unit}`);
 			else
@@ -100,48 +104,16 @@ export function mount(container) {
 		terms[1].row.classList.toggle('offers-e12', law.offersE12);
 	}
 
-	/** Have long results shrink to fit within the highlight. */
-	function fitOutput() {
-		output.style.fontSize = '';
-		const ratio = output.clientWidth / output.scrollWidth;
-		if (ratio < 1)
-			output.style.fontSize = `${2.8 * Math.max(ratio, 0.5)}rem`;
-	}
-
 	function slide(index, position) {
 		const quantity = law.terms[index];
 		law.setTerm(quantity, ruleValue(quantity, position));
 		showValues(index);
 	}
 
-	/** What is displayed is rounded, so only take over what has actually been typed. */
-	function commit({ index, input, shownText }) {
-		if (input.value === shownText)
-			return;
-		law.setTermText(law.terms[index], input.value);
-		showValues();
-	}
-
-	for (const term of terms) {
-		term.input.addEventListener('blur', () => commit(term));
-		term.input.addEventListener('keydown', (event) => {
-			if (event.key === 'Enter') {
-				commit(term);
-				// Puts away the on-screen keyboard. With a real one, be ready for the next value.
-				if (matchMedia('(pointer: coarse)').matches)
-					term.input.blur();
-				else
-					term.input.select();
-			} else if (event.key === 'Escape') {
-				term.input.value = term.shownText;
-			}
-		});
-	}
-
 	// Keep the focus in the field, or else what was typed takes effect first and the button may be gone.
 	e12Button.addEventListener('pointerdown', (event) => event.preventDefault());
 	e12Button.addEventListener('click', () => {
-		commit(terms[1]);
+		terms[1].field.commit();
 		law.useE12();
 		showValues();
 	});
@@ -158,7 +130,4 @@ export function mount(container) {
 
 	showEquation();
 	showValues();
-
-	// A downloaded font may change how much room the result takes.
-	document.fonts.ready.then(fitOutput);
 }

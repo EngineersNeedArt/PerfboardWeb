@@ -1,6 +1,6 @@
-# Perfboard for the web: proof of concept
+# Perfboard for the web
 
-The home screen and a complete Ohm's Law tool. The other twelve tools are listed but not ported. Nothing is deployed.
+The home screen and all thirteen tools. Nothing is deployed.
 
 ## Running it
 
@@ -20,6 +20,13 @@ Plain HTML, CSS and JavaScript modules, without a framework, build step or depen
 | `js/numbers.js` | Parsing, formatting and E3/E6/E12 values, from `PBAppDelegate.m`. Every tool needs it. |
 | `js/ohms-law-model.js` | Ohm's Law math and state, without user interface |
 | `js/ohms-law.js`, `js/slide-rule.js` | Its user interface, and the slide rule |
+| `js/widgets.js`, `js/units.js` | Labels, pictures, number fields, E12 buttons and unit choices, placed by their xib frames |
+| `js/led-info.js`, `js/led-voltage-drop.js`, `js/led-resistor.js` | The L.E.D. tools, with the math in `led-resistor-model.js` |
+| `js/capacitor-codes.js`, `js/capacitor-tolerance.js` | The capacitor tools, with the math in `capacitor-code.js` |
+| `js/voltage-divider.js` | Voltage Divider, with the math in `voltage-divider-model.js` |
+| `js/combine-tool.js` | All four series and parallel tools, with the math in `combine.js` |
+| `js/color-code-tool.js` | Resistor Color Code and its color picker, with the math in `color-code.js` |
+| `js/ascii-chart.js` | ASCII Chart |
 | `js/sections.js`, `js/app.js` | The list of tools, and the home and tool screens |
 | `css/style.css` | 1rem is 10 iOS points, so xib frames carry over directly |
 | `fonts/` | Caveat Brush and its license, see below |
@@ -27,8 +34,10 @@ Plain HTML, CSS and JavaScript modules, without a framework, build step or depen
 
 ## Compared with the iOS app
 
-- **Numbers:** the formatting, parsing and standard value functions were run against the Objective-C originals on about 40,000 inputs. The only difference was that iOS can show "-0" where this shows "0".
-- **Layout:** Ohm's Law and the home screen were laid over simulator screenshots of 2.1.0, and line up.
+- **Numbers:** the math was run against the Objective-C originals on about 120,000 inputs. Apart from iOS showing "-0" where this shows "0", the only differences are intended ones, listed below.
+- **Layout:** every tool was compared with simulator screenshots of 2.1.0.
+
+Kept as on iOS, though perhaps surprising: Resistor Color Code and the resistor lists stop at 1 MΩ, so 2.2M becomes 1M. Changing units in the capacitor lists keeps the numbers as they are instead of converting them.
 
 Deliberate differences:
 
@@ -37,34 +46,19 @@ Deliberate differences:
 - Numbers are parsed at full precision. On iOS "2.2M" becomes 2200000.048.
 - Slide rules stop at their ends instead of bouncing. They also take the arrow keys and sideways scrolling.
 - On a large window the sheet lies on a piece of perfboard.
+- Small capacitances keep their digits. The iOS series and parallel tools show 0.047 µF as "0.05" and 0.001 µF as "0".
+- Band colors are right for small resistances. iOS shows 0.12 Ω as 0.11, 1.13 Ω with five bands as 1.12, and five bands below 1 Ω do not work.
+- A capacitance that rounds up to the next power of ten gets a proper code: 997 pF is 102. iOS makes a four-digit code.
+- Voltage Divider ignores an output voltage that is impossible. iOS shows a negative resistor.
+- The × in a list removes its row at once.
+- "vise-versa" is spelled "vice versa".
 - There is no Info button, as that screen is about the in-app purchase and everything is free here.
 
 ## Font
 
 Marker Felt is used where it exists, which is on Apple devices. It may not be put on a website without a license, so other devices get [Caveat Brush](https://fonts.google.com/specimen/Caveat+Brush), under the SIL Open Font License. Keep `fonts/caveat-brush-OFL.txt` next to the font file, the license asks for that. `css/style.css` enlarges and shifts the font to take up the same space as Marker Felt. It has no Ω, which comes from the device's own font.
 
-To see it on a Mac, remove the two Marker Felt names from `--font` and `--equation-font` in `css/style.css`. Check every newly ported tool that way.
-
-## Porting the other tools
-
-Effort is relative: **S** is mostly layout, **M** has some logic or interaction, **L** is comparable to Ohm's Law without the slide rules.
-
-| Tool | Paid on iOS | Effort | What is involved |
-| --- | --- | --- | --- |
-| L.E.D. Info | | S | Static text and artwork. Keep "Round pad (usually)" and "Square pad (usually)". |
-| L.E.D. Voltage Drop | | S | Static table |
-| Capacitor Tolerance | | S | Static table |
-| L.E.D. Limiting Resistor | | S | Three fields. Rounding up to E12 is already in `numbers.js`. |
-| ASCII Chart | | S | Static tables that scroll, which CSS scroll snapping can do |
-| Capacitor Codes | | M | Code to value and back, with a choice of units. Capacitor unit helpers have to be ported first. |
-| Voltage Divider | yes | M | Four linked fields. Entering Vout solves for R2. Two E12 buttons. |
-| Resistors In Series | yes | M | A list that grows and shrinks. The first of the four list tools carries the cost. |
-| Resistors In Parallel | yes | S | The same list, other artwork for each row |
-| Capacitors In Series | yes | S | The same list, plus units |
-| Capacitors In Parallel | yes | S | The same list, plus units |
-| Resistor Color Code | | L | Drawn bands, a color picker that follows the finger, 4 or 5 bands, tolerance |
-
-Suggested order: the five **S** tools at the top of the table, Capacitor Codes, Voltage Divider, the four series and parallel lists, and Resistor Color Code last.
+To see it on a Mac, remove the two Marker Felt names from `--font` and `--equation-font` in `css/style.css`. Check layout changes that way too.
 
 ## Decided
 

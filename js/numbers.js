@@ -71,9 +71,9 @@ export function formatFixed(value, decimals) {
 	return string.replace('.', decimalSeparator());
 }
 
-/** Up to two decimals, without trailing zeros: 0.10 -> "0.1", 100.00 -> "100". */
-export function formatTrimmed(value) {
-	return formatFixed(value, 2).replace(/[.,]?0+$/, '');
+/** Without trailing zeros: 0.10 -> "0.1", 100.00 -> "100". */
+export function formatTrimmed(value, decimals = 2) {
+	return formatFixed(value, decimals).replace(/[.,]?0+$/, '');
 }
 
 /** Fewer decimals the larger the number is. */
@@ -119,6 +119,42 @@ export function formatPower(watts) {
 	return `${formatNumber(watts / 1e6)} MW`;
 }
 
+/** Resistors are kept within 0 to 1M, other than in Ohm's Law. */
+export function pinResistance(ohms) {
+	return Math.min(Math.max(ohms, 0), 1e6);
+}
+
+// ----------------------------------------------------------------------------------------------------------- Capacitors
+
+export const CAPACITOR_UNITS = {
+	micro: { symbol: 'µF', farads: 'µFarads', name: 'microfarads', picofarads: 1e6 },
+	nano: { symbol: 'nF', farads: 'nFarads', name: 'nanofarads', picofarads: 1e3 },
+	pico: { symbol: 'pF', farads: 'pFarads', name: 'picofarads', picofarads: 1 },
+};
+
+export function toPicofarads(value, units) {
+	return withoutNoise(value * CAPACITOR_UNITS[units].picofarads);
+}
+
+export function fromPicofarads(picofarads, units) {
+	return withoutNoise(picofarads / CAPACITOR_UNITS[units].picofarads);
+}
+
+/** Two decimals, or as many as three significant digits take. The iOS app always uses two, and shows 0.047 as 0.05. */
+export function formatCapacitance(value) {
+	const exponent = value === 0 ? 0 : exponentOf(value);
+	return formatTrimmed(value, exponent < 0 ? Math.min(2 - exponent, 12) : 2);
+}
+
+/** Drops the rounding error that turns 10000 into 10000.000000000002. */
+function withoutNoise(value) {
+	return Number(value.toPrecision(12));
+}
+
+function exponentOf(value) {
+	return Number(value.toExponential().split('e')[1]);
+}
+
 // ------------------------------------------------------------------------------------------------------ Standard values
 
 /** The standard value closest to value: 950 -> 1000. */
@@ -146,7 +182,7 @@ export function standardValueAtLeast(value, series = 'E12') {
 		return value;
 
 	// Allow for rounding errors, so that a standard value is not bumped to the next.
-	const exponent = Number(value.toExponential().split('e')[1]);
+	const exponent = exponentOf(value);
 	const standard = SERIES[series].find((s) => scaled(s, exponent) >= value * 0.99999);
 	return scaled(standard, exponent);
 }

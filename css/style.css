@@ -221,6 +221,7 @@ button {
 .tool-header h1 {
 	position: absolute;
 	left: 7.1rem;
+	right: 0.6rem;
 	bottom: 0.1rem;
 	font-size: 2.8rem;
 	font-weight: normal;
@@ -232,13 +233,6 @@ button {
 .tool {
 	position: absolute;
 	inset: calc(5rem + var(--inset-top)) 0 6.6rem;
-}
-
-.not-ported {
-	padding: 4rem 2rem;
-	font-size: 2rem;
-	color: rgb(0 0 0 / 0.5);
-	text-align: center;
 }
 
 .tabs {
@@ -278,6 +272,94 @@ button {
 	opacity: 0.5;
 }
 
+/* ---------------------------------------------------------------------------------------------------------- Widgets */
+
+/* See widgets.js. Like a UILabel, which centers its text vertically and has it run on if it does not fit. */
+.label, .field, .picture, .equation, .choice, .highlight {
+	position: absolute;
+}
+
+.label {
+	align-content: center;
+	line-height: 1.086;
+	white-space: pre;
+	color: rgb(0 0 0 / 0.75);
+}
+
+.label.soft { color: rgb(0 0 0 / 0.5); }
+.label.faint { color: rgb(0 0 0 / 0.35); }
+.label.red { color: rgb(191 0 0 / 0.75); }
+.label.blue { color: rgb(0 0 192 / 0.75); }
+.label.center { text-align: center; }
+.label.right { text-align: right; }
+
+.label output {
+	display: block;
+}
+
+sub {
+	position: relative;
+	top: 0.55rem;
+	font-size: 1.6rem;
+	line-height: 0;
+	vertical-align: baseline;
+}
+
+sub.large {
+	top: 0.35rem;
+	font-size: 2.2rem;
+}
+
+input.field {
+	color: rgb(0 0 0 / 0.75);
+}
+
+.field.center {
+	text-align: center;
+}
+
+.field.clear {
+	background: rgb(255 255 255 / 0.67);
+}
+
+.field.illegal {
+	background: rgb(255 191 191);
+}
+
+.equation {
+	border: 0.2rem solid rgb(0 0 0 / 0.33);
+	background: rgb(255 255 255 / 0.5);
+}
+
+/* Positions in an equation are those within its border. */
+.equation > * {
+	margin: -0.2rem 0 0 -0.2rem;
+}
+
+.equation.formula, .equation .label:not(.note) {
+	font-family: var(--equation-font);
+	color: rgb(0 0 0 / 0.5);
+}
+
+.equation sub {
+	top: 0.27rem;
+	margin-left: 0.1rem;
+}
+
+.choice {
+	z-index: 0;
+	line-height: 1;
+	color: var(--link);
+	white-space: nowrap;
+}
+
+.choice[aria-pressed='true']::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: -0.4rem -0.3rem -0.1rem;
+}
+
 /* -------------------------------------------------------------------------------------------------------- Ohm's Law */
 
 .ohms > *, .ohms .result > *, .ohms .term > *, .ohms .equations span {
@@ -311,7 +393,7 @@ button {
 }
 
 /* The highlights are stretched, their rounded ends are not. */
-.result .highlight, .equations [aria-pressed='true']::before {
+.highlight, .result .highlight, .equations [aria-pressed='true']::before, .choice[aria-pressed='true']::before {
 	border: solid transparent;
 	border-width: 0.8rem 1.7rem;
 	border-image: url(../art/StretchableHighlightPink.png) 16 34 fill / 0.8rem 1.7rem;
@@ -395,6 +477,9 @@ button {
 	top: 0;
 	width: 16rem;
 	height: 3rem;
+}
+
+.term input, .field {
 	padding: 0.2rem 0.7rem 0;
 	font: inherit;
 	line-height: 2.8rem;
@@ -407,11 +492,11 @@ button {
 	appearance: none;
 }
 
-.term.offers-e12 input {
+.term.offers-e12 input, .field.has-e12 {
 	padding-left: 4.4rem;
 }
 
-.term input::placeholder {
+.term input::placeholder, .field::placeholder {
 	color: rgb(0 0 0 / 0.25);
 }
 
@@ -429,11 +514,15 @@ button {
 	top: 0;
 	width: 4rem;
 	height: 3rem;
+}
+
+.e12 {
+	position: absolute;
 	display: grid;
 	place-items: center;
 }
 
-.term .e12 img {
+.e12 img {
 	width: 4rem;
 	height: 2rem;
 }
@@ -489,6 +578,9 @@ button {
 	position: absolute;
 	z-index: -1;
 	inset: 0.2rem -0.5rem 0.1rem -0.7rem;
+}
+
+.equations [aria-pressed='true']::before, .choice[aria-pressed='true']::before {
 	border-image-source: url(../art/StretchableHighlightYellow.png);
 }
 
@@ -508,4 +600,354 @@ button {
 	line-height: 2rem;
 	white-space: normal;
 	color: rgb(0 0 0 / 0.75);
+}
+
+/* ----------------------------------------------------------------------------------------------------------- Tables */
+
+.voltage-drops, .tolerances, .ascii table {
+	position: absolute;
+	border-collapse: collapse;
+	font-size: 1.8rem;
+	line-height: 1;
+	white-space: nowrap;
+	color: rgb(0 0 0 / 0.75);
+}
+
+.voltage-drops th, .tolerances th, .ascii th {
+	font-weight: normal;
+	text-align: left;
+}
+
+.voltage-drops {
+	left: 1rem;
+	top: 9.9rem;
+}
+
+.voltage-drops tr {
+	height: 2rem;
+}
+
+.voltage-drops th {
+	height: 4rem;
+	padding-right: 3.9rem;
+	vertical-align: top;
+}
+
+.voltage-drops th span {
+	display: inline-block;
+	height: 2.2rem;
+	line-height: 2rem;
+	border-bottom: 0.2rem solid rgb(0 0 0 / 0.6);
+}
+
+.tolerances {
+	left: 1.2rem;
+	top: 10.8rem;
+}
+
+.tolerances thead tr {
+	height: 3.4rem;
+	font-size: 3rem;
+}
+
+.tolerances th {
+	position: relative;
+}
+
+.tolerances th:last-child {
+	left: -0.1rem;
+}
+
+.tolerances tbody tr {
+	height: 1.955rem;
+}
+
+.tolerances td:nth-child(1) { width: 5.5rem; padding-left: 2rem; color: rgb(191 0 0 / 0.75); }
+.tolerances td:nth-child(2) { width: 2.6rem; }
+.tolerances td:nth-child(3) { color: rgb(0 0 0 / 0.5); }
+
+/* ------------------------------------------------------------------------------------------------------ ASCII Chart */
+
+/* Comes to rest at the start of a page. Fades out at the top and bottom. */
+.ascii {
+	position: absolute;
+	inset: 2rem 3.7rem 1.8rem 0;
+	overflow-y: auto;
+	scroll-snap-type: y mandatory;
+	scrollbar-width: thin;
+	mask-image: linear-gradient(transparent, #000 0.3rem, #000 calc(100% - 1.6rem), transparent);
+}
+
+.ascii .page {
+	position: relative;
+	height: 34.7rem;
+	scroll-snap-align: start;
+}
+
+.ascii table:nth-child(1) { left: 5.7rem; }
+.ascii table:nth-child(2) { left: 17.7rem; }
+
+.ascii th {
+	height: 2.3rem;
+	padding-bottom: 0.4rem;
+	color: rgb(191 0 0 / 0.75);
+}
+
+.ascii tbody tr {
+	height: 1.955rem;
+}
+
+.ascii td:first-child {
+	width: 4.8rem;
+	color: rgb(0 0 0 / 0.5);
+}
+
+/* Single characters are a bit further to the right. */
+.ascii .page:not(:first-child) td:last-child {
+	padding-left: 0.5rem;
+}
+
+.scroll-hint {
+	position: absolute;
+	right: 0.6rem;
+	top: 16.6rem;
+	font-size: 2.2rem;
+	line-height: 2.5rem;
+	writing-mode: vertical-rl;
+	transform: translateY(-50%);
+	color: rgb(0 0 0 / 0.25);
+}
+
+.scroll-hint::before { content: '⇠'; }
+.scroll-hint::after { content: '⇢'; }
+
+/* ------------------------------------------------------------------------------------------------------- Color Code */
+
+/* The bands are blended with the color of the body only, not with the paper. */
+.resistor {
+	position: absolute;
+	inset: 0.7rem 0 auto;
+	height: 9.8rem;
+	isolation: isolate;
+}
+
+.resistor img {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+}
+
+.body-color {
+	opacity: 0.4;
+}
+
+.band {
+	position: absolute;
+	top: 0.7rem;
+	width: 3.3rem;
+	height: 8.4rem;
+	background: 0 0.2rem / 100% 8rem no-repeat;
+	mix-blend-mode: multiply;
+}
+
+/* They follow the outline of the body. */
+.band-0 { left: 5.9rem; clip-path: polygon(0 8.2rem, 100% 7.8rem, 100% 0.6rem, 0 0.2rem); }
+.band-1 { left: 10.1rem; clip-path: polygon(0 7.9rem, 100% 8.2rem, 100% 0.2rem, 0 0.5rem); }
+.band-2 { left: 14.3rem; clip-path: polygon(0 8.2rem, 100% 8.2rem, 100% 0.2rem, 0 0.2rem); }
+.band-3 { left: 18.5rem; clip-path: polygon(0 8.2rem, 100% 7.9rem, 100% 0.5rem, 0 0.2rem); }
+.band-4 { left: 22.7rem; clip-path: polygon(0 7.8rem, 1.5rem 7.8rem, 100% 8.4rem, 100% 0, 1.5rem 0.6rem, 0 0.6rem); }
+
+[data-color='black'] { background-color: #000; }
+[data-color='brown'] { background-color: #963; }
+[data-color='red'] { background-color: #f00; }
+[data-color='orange'] { background-color: #ff8000; }
+[data-color='yellow'] { background-color: #ff0; }
+[data-color='green'] { background-color: #0f0; }
+[data-color='blue'] { background-color: #00f; }
+[data-color='violet'] { background-color: #800080; }
+[data-color='gray'] { background-color: #808080; }
+[data-color='white'] { background-color: #fff; }
+.band[data-color='white'] { background-color: rgb(255 255 255 / 0.5); mix-blend-mode: normal; }
+.band[data-color='gold'] { background-image: url(../art/GoldBand.png); mix-blend-mode: normal; }
+.band[data-color='silver'] { background-image: url(../art/SilverBand.png); mix-blend-mode: normal; }
+
+.band-button {
+	position: absolute;
+	top: 1.6rem;
+	width: 3.8rem;
+	height: 7.9rem;
+}
+
+/* May cover the title. */
+.picker {
+	position: absolute;
+	z-index: 1;
+	top: -4.5rem;
+	width: 9.1rem;
+	padding: 0.7rem 0.7rem 0.3rem 3.4rem;
+	filter: drop-shadow(0 0.5rem 0.25rem rgb(0 0 0 / 0.5));
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.picker::before, .picker::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	background: #fff;
+}
+
+.picker::before {
+	inset: 0 0 0 2.7rem;
+	border-radius: 0.8rem;
+}
+
+.picker::after {
+	left: 0.3rem;
+	top: 5.8rem;
+	width: 2.5rem;
+	height: 4.8rem;
+	clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.picker button {
+	display: block;
+	width: 5rem;
+	height: 3.6rem;
+	margin-bottom: 0.3rem;
+	font: bold 1.5rem Helvetica, Arial, sans-serif;
+	color: #000;
+	background-size: 100% 100%;
+}
+
+.picker [data-color='black'] { color: #fff; }
+.picker [data-color='gold'] { background-image: url(../art/GoldSwatch.png); }
+.picker [data-color='silver'] { background-image: url(../art/SilverSwatch.png); }
+
+/* ---------------------------------------------------------------------------------------------- Series and parallel */
+
+.parts {
+	position: absolute;
+	top: 0.1rem;
+	left: 1rem;
+	width: 30rem;
+	overflow: hidden;
+}
+
+.parts.scrolls {
+	overflow-y: auto;
+	scrollbar-width: thin;
+	mask-image: linear-gradient(transparent, #000 0.5rem, #000 calc(100% - 0.5rem), transparent);
+}
+
+.parts.parallel {
+	padding: 0.5rem 0;
+}
+
+.parts .end {
+	width: 30rem;
+	height: 1.5rem;
+}
+
+.parts li {
+	position: relative;
+	height: 8rem;
+	list-style: none;
+}
+
+.parts.short li {
+	height: 6rem;
+}
+
+.parts li > * {
+	position: absolute;
+	top: var(--top);
+}
+
+.parts .symbol {
+	top: 0;
+	height: 100%;
+}
+
+.parts.series { --top: 2.5rem; }
+.parts.series.short { --top: 1.5rem; }
+.parts.parallel { --top: 0.4rem; }
+
+.parts .name, .parts .unit {
+	font-size: 3rem;
+	line-height: 3.4rem;
+	white-space: nowrap;
+	color: var(--ink);
+}
+
+.parts .field {
+	width: 16rem;
+	height: 3.2rem;
+	border-color: rgb(0 0 0 / 0.1);
+	border-radius: 0.5rem;
+}
+
+.series .name { left: 4.8rem; }
+.series .field { left: 8.4rem; }
+.series .unit { left: 25.2rem; }
+.parallel .name { left: 3.6rem; }
+.parallel .field { left: 7rem; }
+.parallel .unit { left: 23.8rem; }
+.series.resistors .symbol { left: 2rem; }
+.series.capacitors .symbol { left: 1.5rem; }
+
+.parts .remove {
+	width: 3.2rem;
+	height: 3.2rem;
+}
+
+.parts .remove img {
+	width: 2rem;
+	height: 2rem;
+	margin: auto;
+}
+
+.series .remove { left: 21.2rem; }
+.parallel .remove { left: 19.8rem; }
+
+.parts .field:has(+ .remove:not([hidden])) {
+	padding-right: 3.2rem;
+}
+
+.totals {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 32rem;
+}
+
+.totals .label:not(.soft) {
+	color: var(--ink);
+}
+
+.add {
+	position: absolute;
+	left: 2rem;
+	top: 0.1rem;
+	display: flex;
+	align-items: center;
+	font-size: 2rem;
+	line-height: 3.4rem;
+	color: var(--link);
+}
+
+.add img {
+	width: 3.2rem;
+	height: 3.2rem;
+}
+
+.formula {
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 2.4rem;
+	text-align: center;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: rgb(0 0 0 / 0.5);
 }

@@ -27,7 +27,27 @@ for name in Art/BackButton Art/E12 Art/StretchableHighlightPink Art/StretchableH
 		EquationView/Art/VoltageScaleNarrow EquationView/Art/CurrentScaleNarrow EquationView/Art/ResistorScaleNarrow \
 		HomeView/Art/RedSwatch HomeView/Art/OrangeSwatch HomeView/Art/YellowSwatch HomeView/Art/GreenSwatch HomeView/Art/BlueSwatch \
 		HomeView/Art/ResistorAdorn HomeView/Art/CapacitorAdorn HomeView/Art/LEDAdorn HomeView/Art/EquationAdorn \
-		HomeView/Art/MiscellaneousAdorn; do
+		HomeView/Art/MiscellaneousAdorn \
+		Art/EquationDivider1 ResistorView/Art/AddAdornment ResistorView/Art/CloseAdornment \
+		LEDView/Art/LEDSide LEDView/Art/LEDSideColor LEDView/Art/LEDTop LEDView/Art/LEDTopColor LEDView/Art/LEDSymbol \
+		LEDView/Art/LEDSmall LEDView/Art/LEDSmallColor CapacitorView/Art/Capacitor CapacitorView/Art/CapSeriesEquation \
+		ResistorView/Art/ResParallelEquation ResistorView/Art/VoltageDivider \
+		ResistorView/Art/Resistor1Band ResistorView/Art/Resistor3Band ResistorView/Art/Resistor4Band \
+		ResistorView/Art/Resistor5Band ResistorView/Art/ResistorColor \
+		ResistorView/Art/ResistorSeriesHeader ResistorView/Art/ResistorSeriesFooter \
+		ResistorView/Art/ResistorSymbolVertical ResistorView/Art/ResistorSymbolVerticalShort \
+		CapacitorView/Art/CapacitorSeriesHeader CapacitorView/Art/CapacitorSeriesFooter \
+		CapacitorView/Art/CapacitorSymbolVertical CapacitorView/Art/CapacitorSymbolVerticalShort \
+		ResistorView/Art/ParallelResistorTop ResistorView/Art/ParallelResistorMiddle ResistorView/Art/ParallelResistorOddMiddle \
+		ResistorView/Art/ParallelResistorEvenMiddle ResistorView/Art/ParallelResistorBottom ResistorView/Art/ParallelResistorPairBottom \
+		CapacitorView/Art/ParallelCapacitorTop CapacitorView/Art/ParallelCapacitorMiddle CapacitorView/Art/ParallelCapacitorOddMiddle \
+		CapacitorView/Art/ParallelCapacitorEvenMiddle CapacitorView/Art/ParallelCapacitorBottom CapacitorView/Art/ParallelCapacitorPairBottom; do
 	cp "$name@2x.png" "$out/$(basename "$name").png"
 done
-magick Perfboard/Images.xcassets/AppIcon.appiconset/Icon-1024.png -resize 180x180 "$out/icon.png"
+
+# These only exist at 1x.
+for name in CapacitorView/Art/CapacitorColor ResistorView/Art/GoldBand ResistorView/Art/SilverBand \
+		ResistorView/Art/GoldSwatch ResistorView/Art/SilverSwatch; do
+	cp "$name.png" "$out/"
+done
+magick Perfboard/Images.xcassets/AppIcon.appiconset/Icon-1024.png -resize 180x180 -define png:exclude-chunks=date,time "$out/icon.png"

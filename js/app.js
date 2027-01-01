@@ -1,6 +1,7 @@
 // Shows the home screen or a tool, depending on the address: "#/" or "#/equations/ohms-law".
 
 import { SECTIONS } from './sections.js';
+import { shrinkToFit } from './widgets.js';
 
 const sheet = document.getElementById('sheet');
 
@@ -45,11 +46,9 @@ async function show() {
 	if (!tool)
 		return;
 
+	shrinkToFit(sheet.querySelector('.tool-header h1'));
 	const container = sheet.querySelector('.tool');
-	if (tool.load)
-		(await tool.load()).mount(container);
-	else
-		container.innerHTML = '<p class="not-ported">This tool is not part of the web preview yet.</p>';
+	(await tool.load()).mount(container, tool);
 }
 
 addEventListener('hashchange', show);
