@@ -37,7 +37,7 @@ Deliberate differences:
 - Numbers are parsed at full precision. On iOS "2.2M" becomes 2200000.048.
 - Slide rules stop at their ends instead of bouncing. They also take the arrow keys and sideways scrolling.
 - On a large window the sheet lies on a piece of perfboard.
-- There is no Info button yet, as that screen is about the in-app purchase.
+- There is no Info button, as that screen is about the in-app purchase and everything is free here.
 
 ## Font
 
@@ -64,15 +64,19 @@ Effort is relative: **S** is mostly layout, **M** has some logic or interaction,
 | Capacitors In Parallel | yes | S | The same list, plus units |
 | Resistor Color Code | | L | Drawn bands, a color picker that follows the finger, 4 or 5 bands, tolerance |
 
-Suggested order: the five free **S** tools, Capacitor Codes, Resistor Color Code, then Voltage Divider and the four lists once the question of the paid tools is settled.
+Suggested order: the five **S** tools at the top of the table, Capacitor Codes, Voltage Divider, the four series and parallel lists, and Resistor Color Code last.
 
-## Decisions for you
+## Decided
 
-1. **Paid tools.** A static site cannot really lock anything, as all of its code is sent to the browser. Options: everything free, leave the five paid tools out and point to the App Store, or add accounts and payment, which means a server to maintain. I suggest free, or leaving them out if they still sell. iOS purchases would not carry over either way.
-2. **Hosting.** Any static host will do, such as GitHub Pages, Cloudflare Pages or your own site. What matters is the address you want.
-3. **Offline use.** A small service worker and a manifest would let it be added to the home screen and work without a connection. Little work, best done last because caching gets in the way during development. I suggest doing it, as a pocket reference should work at the bench.
-4. **Phone keyboard.** The web has no equivalent of the iOS numbers and punctuation keyboard. The numeric one lacks K, M and minus, so fields bring up the full keyboard for now. An alternative is the numeric keyboard with small K, M and ± buttons next to the field.
-5. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
+- **Everything is free on the web**, including the five tools that are paid on iOS. A static site could not really lock them. The iOS app is unchanged.
+- **Caveat Brush** stands in for Marker Felt, see above.
+
+## Still to decide
+
+1. **Hosting.** Any static host will do, such as GitHub Pages, Cloudflare Pages or your own site. What matters is the address you want.
+2. **Offline use.** A small service worker and a manifest would let it be added to the home screen and work without a connection. Little work, best done last because caching gets in the way during development. I suggest doing it, as a pocket reference should work at the bench.
+3. **Phone keyboard.** The web has no equivalent of the iOS numbers and punctuation keyboard. The numeric one lacks K, M and minus, so fields bring up the full keyboard for now. An alternative is the numeric keyboard with small K, M and ± buttons next to the field.
+4. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
 
 ## Not tested
 
