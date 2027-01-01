@@ -17,7 +17,7 @@ function homeScreen() {
 	return `
 		<h1 class="visually-hidden">Perfboard</h1>
 		<nav class="home-items"><ul>${items.join('')}</ul></nav>
-		<footer class="home-footer"><span>©2011-2015 John Calhoun</span><span>web preview</span></footer>`;
+		<footer class="home-footer"><span>©2011-2015 John Calhoun</span></footer>`;
 }
 
 function toolScreen(section, tool) {

@@ -4,7 +4,7 @@
 // A new version is downloaded in the background, all of it or nothing, and is used from the next time Perfboard is opened.
 
 // BEGIN GENERATED
-const VERSION = 'db2df3a50a17';
+const VERSION = 'bafa715ab3bb';
 const FILES = [
 	'./',
 	'manifest.webmanifest',

@@ -1,6 +1,6 @@
 # Perfboard for the web
 
-The home screen and all thirteen tools of the iOS app Perfboard. Nothing is deployed.
+The home screen and all thirteen tools of the iOS app Perfboard. It is live at https://engineersneedart.com/Perfboard/.
 
 ## Running it
 
@@ -83,8 +83,7 @@ To see it on a Mac, remove the two Marker Felt names from `--font` and `--equati
 
 ## Still to decide
 
-1. **Hosting.** Any static host will do, such as GitHub Pages, Cloudflare Pages or your own site. What matters is the address you want.
-2. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
+1. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
 
 ## Not tested
 
