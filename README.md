@@ -22,6 +22,7 @@ Plain HTML, CSS and JavaScript modules, without a framework, build step or depen
 | `js/ohms-law.js`, `js/slide-rule.js` | Its user interface, and the slide rule |
 | `js/sections.js`, `js/app.js` | The list of tools, and the home and tool screens |
 | `css/style.css` | 1rem is 10 iOS points, so xib frames carry over directly |
+| `fonts/` | Caveat Brush and its license, see below |
 | `make-art.sh` | Copies artwork from the iOS project. The results are in `art/`. |
 
 ## Compared with the iOS app
@@ -37,6 +38,12 @@ Deliberate differences:
 - Slide rules stop at their ends instead of bouncing. They also take the arrow keys and sideways scrolling.
 - On a large window the sheet lies on a piece of perfboard.
 - There is no Info button yet, as that screen is about the in-app purchase.
+
+## Font
+
+Marker Felt is used where it exists, which is on Apple devices. It may not be put on a website without a license, so other devices get [Caveat Brush](https://fonts.google.com/specimen/Caveat+Brush), under the SIL Open Font License. Keep `fonts/caveat-brush-OFL.txt` next to the font file, the license asks for that. `css/style.css` enlarges and shifts the font to take up the same space as Marker Felt. It has no Ω, which comes from the device's own font.
+
+To see it on a Mac, remove the two Marker Felt names from `--font` and `--equation-font` in `css/style.css`. Check every newly ported tool that way.
 
 ## Porting the other tools
 
@@ -61,12 +68,11 @@ Suggested order: the five free **S** tools, Capacitor Codes, Resistor Color Code
 
 ## Decisions for you
 
-1. **Font.** Marker Felt comes with Apple devices only, and it is not ours to put on a website without a license. Elsewhere a wider font takes its place, and the layout breaks: "Current (I) =" runs off the left edge and the equations overlap. Options: license it, pick a free marker font and adjust the layout to it, or support Apple devices only. I suggest a free font for the other devices, with Marker Felt kept where it exists.
-2. **Paid tools.** A static site cannot really lock anything, as all of its code is sent to the browser. Options: everything free, leave the five paid tools out and point to the App Store, or add accounts and payment, which means a server to maintain. I suggest free, or leaving them out if they still sell. iOS purchases would not carry over either way.
-3. **Hosting.** Any static host will do, such as GitHub Pages, Cloudflare Pages or your own site. What matters is the address you want.
-4. **Offline use.** A small service worker and a manifest would let it be added to the home screen and work without a connection. Little work, best done last because caching gets in the way during development. I suggest doing it, as a pocket reference should work at the bench.
-5. **Phone keyboard.** The web has no equivalent of the iOS numbers and punctuation keyboard. The numeric one lacks K, M and minus, so fields bring up the full keyboard for now. An alternative is the numeric keyboard with small K, M and ± buttons next to the field.
-6. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
+1. **Paid tools.** A static site cannot really lock anything, as all of its code is sent to the browser. Options: everything free, leave the five paid tools out and point to the App Store, or add accounts and payment, which means a server to maintain. I suggest free, or leaving them out if they still sell. iOS purchases would not carry over either way.
+2. **Hosting.** Any static host will do, such as GitHub Pages, Cloudflare Pages or your own site. What matters is the address you want.
+3. **Offline use.** A small service worker and a manifest would let it be added to the home screen and work without a connection. Little work, best done last because caching gets in the way during development. I suggest doing it, as a pocket reference should work at the bench.
+4. **Phone keyboard.** The web has no equivalent of the iOS numbers and punctuation keyboard. The numeric one lacks K, M and minus, so fields bring up the full keyboard for now. An alternative is the numeric keyboard with small K, M and ± buttons next to the field.
+5. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
 
 ## Not tested
 

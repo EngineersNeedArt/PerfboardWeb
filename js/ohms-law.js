@@ -158,4 +158,7 @@ export function mount(container) {
 
 	showEquation();
 	showValues();
+
+	// A downloaded font may change how much room the result takes.
+	document.fonts.ready.then(fitOutput);
 }

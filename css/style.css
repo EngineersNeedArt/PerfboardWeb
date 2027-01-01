@@ -1,6 +1,29 @@
 /* The iOS app is laid out on a sheet 320 points wide, scaled to fit the screen. Here 1rem is 10 of those points, so that
    frames in the storyboard and xib files carry over directly: x="48" becomes 4.8rem. */
 
+/* Marker Felt is only on Apple devices. Others get Caveat Brush, enlarged and shifted to take up the same space.
+   It is only downloaded where it is needed. It has no Ω, which then comes from the device's own font. */
+@font-face {
+	font-family: 'Perfboard Marker';
+	src: url(../fonts/caveat-brush.woff2) format('woff2');
+	font-display: swap;
+	size-adjust: 115%;
+	ascent-override: 73%;
+	descent-override: 21.4%;
+	line-gap-override: 0%;
+}
+
+/* For the equations, which have to fit between their brackets. */
+@font-face {
+	font-family: 'Perfboard Marker Small';
+	src: url(../fonts/caveat-brush.woff2) format('woff2');
+	font-display: swap;
+	size-adjust: 100%;
+	ascent-override: 79.1%;
+	descent-override: 29.5%;
+	line-gap-override: 0%;
+}
+
 :root {
 	--inset-top: env(safe-area-inset-top, 0px);
 	--inset-bottom: env(safe-area-inset-bottom, 0px);
@@ -13,7 +36,8 @@
 
 	--ink: rgb(0 0 0 / 0.8);
 	--link: rgb(0 0 127);
-	--font: 'MarkerFelt-Thin', 'Marker Felt', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;
+	--font: 'MarkerFelt-Thin', 'Marker Felt', 'Perfboard Marker', sans-serif;
+	--equation-font: 'MarkerFelt-Thin', 'Marker Felt', 'Perfboard Marker Small', sans-serif;
 
 	font-size: calc(10 * var(--point));
 	-webkit-text-size-adjust: 100%;
@@ -429,6 +453,7 @@ button {
 .equations {
 	top: 28.2rem;
 	left: 0;
+	font-family: var(--equation-font);
 	font-size: 2.2rem;
 	line-height: 2.5rem;
 	color: var(--link);
