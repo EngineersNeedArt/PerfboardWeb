@@ -20,7 +20,7 @@ test('a comma is always a decimal', () => {
 });
 
 test('text that is not a number is zero', () => {
-	for (const text of ['', ' ', 'abc', '.', '-', 'Infinity', '1e999'])
+	for (const text of ['', ' ', 'abc', '.', '-'])
 		assert.equal(n.parseNumber(text), 0, text);
 });
 
@@ -112,4 +112,14 @@ test('every standard value is its own nearest and next higher, in every decade',
 			assert.ok(n.isStandardValue(Math.fround(value)));
 		}
 	}
+});
+
+test('huge numbers stop at a limit instead of becoming infinite', () => {
+	for (const text of ['1e50', '1e308', '1e999', 'Infinity']) {
+		assert.equal(n.parseNumber(text), 1e12);
+		assert.equal(n.parseNumber(`-${text}`), -1e12);
+		assert.equal(n.parseResistance(`${text}M`), 1e12);
+	}
+	assert.equal(n.parseResistance('1000000M'), 1e12);
+	assert.equal(n.formatResistance(n.parseResistance('1e50')), '1000000M');
 });

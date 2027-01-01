@@ -3,7 +3,7 @@
 import { formatCurrent, formatPower, formatResistance, formatTrimmed, isStandardValue, nearestStandardValue } from './numbers.js';
 import { localStore } from './store.js';
 import { VoltageDivider } from './voltage-divider-model.js';
-import { box, e12Button, label, offerE12, onPress, picture, TextField, textInput } from './widgets.js';
+import { box, e12Button, label, offerE12, onPress, picture, shrinkToFit, TextField, textInput } from './widgets.js';
 
 export function mount(container) {
 	container.innerHTML = [
@@ -16,7 +16,7 @@ export function mount(container) {
 		textInput([116, 82, 148, 32], 'resistor1', 'resistor 1'),
 		e12Button([116, 82, 148, 32]),
 		label([270, 81, 24, 34], 30, 'Ω'),
-		label([81, 118, 217, 22], 20, '', 'soft right standard1'),
+		label([81, 118, 217, 22], 20, '<output class="standard1"></output>', 'soft right'),
 
 		label([68, 140, 48, 34], 30, 'V<sub class="large">out</sub>'),
 		textInput([116, 142, 148, 32], 'voltage-out', 'voltage out'),
@@ -26,10 +26,10 @@ export function mount(container) {
 		textInput([116, 202, 148, 32], 'resistor2', 'resistor 2'),
 		e12Button([116, 202, 148, 32]),
 		label([270, 201, 24, 34], 30, 'Ω'),
-		label([81, 238, 217, 22], 20, '', 'soft right standard2'),
+		label([81, 238, 217, 22], 20, '<output class="standard2"></output>', 'soft right'),
 
-		label([62, 279, 228, 20], 20, '', 'right current'),
-		label([62, 299, 228, 20], 20, '', 'right power-dissipation'),
+		label([46, 279, 244, 20], 20, '<output class="current"></output>', 'right'),
+		label([46, 299, 244, 20], 20, '<output class="power-dissipation"></output>', 'right'),
 		box([72, 327, 180, 64], 'equation', [
 			label([0, 17, 60, 25], 22, 'V<sub>out</sub>\u200a=', 'right'),
 			label([63, 3, 63, 25], 22, 'R<sub>2</sub>', 'center'),
@@ -74,6 +74,8 @@ export function mount(container) {
 		}
 		find('.current').textContent = `Resistor current: ${orUndefined(divider.current, formatCurrent)}`;
 		find('.power-dissipation').textContent = `Power dissipation: ${orUndefined(divider.power, formatPower)}`;
+		for (const line of ['.current', '.power-dissipation', '.standard1', '.standard2'])
+			shrinkToFit(find(line));
 	}
 	show();
 }

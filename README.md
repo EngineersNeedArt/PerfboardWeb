@@ -51,6 +51,7 @@ Deliberate differences:
 - Small capacitances keep their digits. The iOS series and parallel tools show 0.047 µF as "0.05" and 0.001 µF as "0".
 - Band colors are right for small resistances. iOS shows 0.12 Ω as 0.11, 1.13 Ω with five bands as 1.12, and five bands below 1 Ω do not work.
 - A capacitance that rounds up to the next power of ten gets a proper code: 997 pF is 102. iOS makes a four-digit code.
+- Typed numbers stop at 1,000,000,000,000 (1e12), so that results cannot overflow.
 - Voltage Divider ignores an output voltage that is impossible. iOS shows a negative resistor.
 - The × in a list removes its row at once.
 - "vise-versa" is spelled "vice versa".

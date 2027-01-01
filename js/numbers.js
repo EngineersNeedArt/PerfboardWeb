@@ -25,10 +25,17 @@ export function setRegion(locale) {
 
 // -------------------------------------------------------------------------------------------------------------- Parsing
 
+// Far more than any real value. Without a limit, results can overflow to infinity and are too long to show.
+const LARGEST = 1e12;
+
+function pinSize(value) {
+	return Math.min(Math.max(value, -LARGEST), LARGEST);
+}
+
 /** Takes either a period or a comma as the decimal separator, whatever the region. "1,000" is 1. Not a number is 0. */
 export function parseNumber(string) {
 	const value = parseFloat(string.replaceAll(',', '.'));
-	return Number.isFinite(value) ? value : 0;
+	return Number.isNaN(value) ? 0 : pinSize(value);
 }
 
 /** Ohms from text such as "470", "4.7K" or "1M". Anything else after the number makes it 0. */
@@ -39,7 +46,7 @@ export function parseResistance(string) {
 		return 0;
 
 	const multiplier = { '': 1, K: 1e3, M: 1e6 }[match[2].toUpperCase()];
-	return roundTo(parseNumber(match[1]) * multiplier, 1000);
+	return roundTo(pinSize(parseNumber(match[1]) * multiplier), 1000);
 }
 
 /** Amps from text such as "0.02" or "20 mA". */
