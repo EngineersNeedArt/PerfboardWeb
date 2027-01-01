@@ -13,6 +13,7 @@ const RESISTORS = {
 	format: formatResistance,
 	describe: (total) => ({ total: `${formatResistance(total)}Ω`, standard: `${formatResistance(nearestStandardValue(total))}Ω` }),
 	series: 'E12',
+	keys: ['K', 'M'],
 };
 
 const CAPACITORS = {
@@ -103,7 +104,7 @@ export function mount(container, { variant }) {
 			row.value = kind.parse(text);
 			showValue(row);
 			update();
-		});
+		}, kind.keys);
 		row.input.addEventListener('input', () => {
 			row.input.classList.toggle('illegal', !kind.zeroIsFine && row.input.value !== '' && kind.parse(row.input.value) === 0);
 		});

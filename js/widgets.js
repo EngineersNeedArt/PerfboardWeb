@@ -1,5 +1,7 @@
 // The parts tools are made of. Frames are [x, y, width, height] in the points of the iOS app's xib files.
 
+import { offerKeys } from './number-keys.js';
+
 const rem = (points) => `${Number((points / 10).toFixed(3))}rem`;
 
 function place([x, y, width, height]) {
@@ -44,13 +46,17 @@ export function onPress(button, action) {
 }
 
 /** A field that calls onChange with its text once the user is done, but only if that is not what it was showing: what is
-    shown is rounded, and would otherwise replace the actual value. */
+    shown is rounded, and would otherwise replace the actual value. keys are those to offer next to the numeric on-screen
+    keyboard, see number-keys.js. */
 export class TextField {
-	constructor(input, onChange) {
+	constructor(input, onChange, keys = []) {
 		this.input = input;
+		this.keys = keys;
 		this.onChange = onChange;
 		this.shownText = '';
 
+		input.inputMode = 'decimal';
+		offerKeys(input, () => this.keys);
 		input.addEventListener('blur', () => this.commit());
 		input.addEventListener('keydown', (event) => {
 			if (event.key === 'Enter') {

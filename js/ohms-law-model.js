@@ -9,17 +9,17 @@ import {
 // Each quantity's slide rule: how long a decade is, in points, and the values at either end.
 export const QUANTITIES = {
 	voltage: {
-		symbol: 'V', unit: 'V', name: 'voltage', title: 'Voltage (V) =', fallback: 12,
+		symbol: 'V', unit: 'V', name: 'voltage', title: 'Voltage (V) =', fallback: 12, keys: ['±'],
 		parse: parseNumber, format: formatNumber, formatResult: (v) => `${formatNumber(v)} V`,
 		rule: { minimum: 0.1, decade: 250, length: 1000, art: 'VoltageScale', artWidth: 1020 },
 	},
 	current: {
-		symbol: 'I', unit: 'A', name: 'current', title: 'Current (I) =', fallback: 0.00012,
+		symbol: 'I', unit: 'A', name: 'current', title: 'Current (I) =', fallback: 0.00012, keys: ['mA', '±'],
 		parse: parseCurrent, format: formatNumber, formatResult: formatCurrent,
 		rule: { minimum: 0.0001, decade: 150, length: 1050, art: 'CurrentScale', artWidth: 1070 },
 	},
 	resistance: {
-		symbol: 'R', unit: 'Ω', name: 'resistance', title: 'Resistance =', fallback: 100000,
+		symbol: 'R', unit: 'Ω', name: 'resistance', title: 'Resistance =', fallback: 100000, keys: ['K', 'M', '±'],
 		parse: parseResistance, format: formatResistanceSpaced, formatResult: (r) => `${formatResistanceSpaced(r)} Ω`,
 		rule: { minimum: 1, decade: 150, length: 1050, art: 'ResistorScale', artWidth: 1070 },
 	},

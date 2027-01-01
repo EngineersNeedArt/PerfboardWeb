@@ -21,6 +21,7 @@ Plain HTML, CSS and JavaScript modules, without a framework, build step or depen
 | `js/ohms-law-model.js` | Ohm's Law math and state, without user interface |
 | `js/ohms-law.js`, `js/slide-rule.js` | Its user interface, and the slide rule |
 | `js/widgets.js`, `js/units.js` | Labels, pictures, number fields, E12 buttons and unit choices, placed by their xib frames |
+| `js/number-keys.js`, `js/number-text.js` | The K, M, mA and ± buttons for touch screens |
 | `js/led-info.js`, `js/led-voltage-drop.js`, `js/led-resistor.js` | The L.E.D. tools, with the math in `led-resistor-model.js` |
 | `js/capacitor-codes.js`, `js/capacitor-tolerance.js` | The capacitor tools, with the math in `capacitor-code.js` |
 | `js/voltage-divider.js` | Voltage Divider, with the math in `voltage-divider-model.js` |
@@ -64,14 +65,14 @@ To see it on a Mac, remove the two Marker Felt names from `--font` and `--equati
 
 - **Everything is free on the web**, including the five tools that are paid on iOS. A static site could not really lock them. The iOS app is unchanged.
 - **Caveat Brush** stands in for Marker Felt, see above.
+- **Phones get the numeric keyboard.** What it lacks is on small buttons above the field being edited: K and M for resistances, ± where a value may be negative, and mA for the current in Ohm's Law. Pressing a K, M or mA that is already there takes it away. With a mouse and keyboard the buttons do not appear.
 
 ## Still to decide
 
 1. **Hosting.** Any static host will do, such as GitHub Pages, Cloudflare Pages or your own site. What matters is the address you want.
 2. **Offline use.** A small service worker and a manifest would let it be added to the home screen and work without a connection. Little work, best done last because caching gets in the way during development. I suggest doing it, as a pocket reference should work at the bench.
-3. **Phone keyboard.** The web has no equivalent of the iOS numbers and punctuation keyboard. The numeric one lacks K, M and minus, so fields bring up the full keyboard for now. An alternative is the numeric keyboard with small K, M and ± buttons next to the field.
-4. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
+3. **Desktop layout.** One phone-sized sheet for now. Several tools side by side is possible, but would be a new design.
 
 ## Not tested
 
-Only tried in the Chromium-based browser of the Claude app, at phone, tablet and desktop sizes. Not tried on a real phone, or in Safari, Firefox or on Windows or Android. The CSS uses `round()` and `color-mix()`, which need a browser from about mid-2024 or later.
+Tried in the Chromium-based browser of the Claude app, at phone, tablet and desktop sizes. In Safari, only a few tools and the number buttons were tried, in the iPhone 17 simulator. Not tried on a real phone, in Firefox, or on Windows or Android. The CSS uses `round()` and `color-mix()`, which need a browser from about mid-2024 or later.

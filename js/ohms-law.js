@@ -72,12 +72,13 @@ export function mount(container) {
 		find('.result .title').textContent = result.title;
 		resultRule.setScale(result.rule, true);
 
-		for (const { index, row, input, rule } of terms) {
+		for (const { index, row, input, field, rule } of terms) {
 			const quantity = QUANTITIES[law.terms[index]];
 			row.querySelector('label').textContent = `${quantity.symbol}:`;
 			row.querySelector('.unit').textContent = quantity.unit;
 			row.querySelector('.rule').setAttribute('aria-label', `${quantity.name} slide rule`);
 			input.placeholder = quantity.name;
+			field.keys = quantity.keys;
 			input.setAttribute('aria-label', quantity.name);
 			rule.setScale(quantity.rule);
 		}

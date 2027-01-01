@@ -58,7 +58,7 @@ export function mount(container) {
 	const resistanceField = new TextField(find('#resistance'), (text) => {
 		code.setResistanceText(text);
 		show();
-	});
+	}, ['K', 'M']);
 	const toleranceField = new TextField(find('#tolerance'), (text) => {
 		code.setToleranceText(text);
 		show();

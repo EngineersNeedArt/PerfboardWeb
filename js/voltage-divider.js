@@ -42,15 +42,15 @@ export function mount(container) {
 
 	const divider = new VoltageDivider(localStore('perfboard.voltage-divider'));
 	const find = (selector) => container.querySelector(selector);
-	const field = (id, change) => new TextField(find(`#${id}`), (text) => {
+	const field = (id, keys, change) => new TextField(find(`#${id}`), (text) => {
 		change(text);
 		show();
-	});
+	}, keys);
 
-	const voltageIn = field('voltage-in', (text) => divider.setVoltageInText(text));
-	const voltageOut = field('voltage-out', (text) => divider.setVoltageOutText(text));
+	const voltageIn = field('voltage-in', ['±'], (text) => divider.setVoltageInText(text));
+	const voltageOut = field('voltage-out', ['±'], (text) => divider.setVoltageOutText(text));
 	const resistors = ['resistor1', 'resistor2'].map((key, index) => {
-		const resistor = field(key, (text) => divider.setResistorText(key, text));
+		const resistor = field(key, ['K', 'M'], (text) => divider.setResistorText(key, text));
 		const button = container.querySelectorAll('.e12')[index];
 		onPress(button, () => {
 			resistor.commit();
